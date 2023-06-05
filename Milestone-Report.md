@@ -16,8 +16,6 @@ authorities and recover their stolen bike.
 
 ## Project Approach
 
-![Architecture Diagram (MVP)](arch_diagram.jpeg){#fig:example
-width="100%"}
 
 This research paper outlines the development of a bike locking system
 that utilizes an old Android device, cloud middleware, and a client-side
@@ -101,8 +99,7 @@ thefts and send an email/SMS notification to the user.
 -   **Success Criteria:** We have real time access to the raw
     accelerometer sensor data.
 
--   **Status**: Successful, demonstrated in Figure
-    [3](#fig:sensor){reference-type="ref" reference="fig:sensor"}
+-   **Status**: Successful
 
 -   **Developer(s)**: Grishma
 
@@ -120,8 +117,7 @@ thefts and send an email/SMS notification to the user.
     to detect and apprise concerned personnel of any unwarranted motion
     or operation.
 
--   **Status**: Successful, demonstrated in Figure
-    [3](#fig:sensor){reference-type="ref" reference="fig:sensor"}
+-   **Status**: Successful
 
 -   **Developer(s)**: Grishma
 
@@ -133,8 +129,7 @@ thefts and send an email/SMS notification to the user.
 -   **Success Criteria:** We have real time access to the raw GPS sensor
     data.
 
--   **Status**: Successful, demonstrated in Figure
-    [3](#fig:sensor){reference-type="ref" reference="fig:sensor"}
+-   **Status**: Successful
 
 -   **Developer(s)**: Grishma
 
@@ -147,14 +142,10 @@ thefts and send an email/SMS notification to the user.
 -   **Success Criteria**: We have the real time access to the location
     of the bike.
 
--   **Status**: Successful, demonstrated in Figure
-    [3](#fig:sensor){reference-type="ref" reference="fig:sensor"}
+-   **Status**: Successful
 
 -   **Developer(s)**: Grishma
 
-![Landing Page](landing_page.jpg){#fig:landing}
-
-![Locked Page with Sensor Data](sensor_data.jpg){#fig:sensor}
 
 ## Build the v1 interface for the bike app
 
@@ -162,13 +153,12 @@ thefts and send an email/SMS notification to the user.
 
 -   **Task:** As for the MVP we have lock/unlock feature on the bike's
     application instead of user application, we need to have passcode
-    based authentiation.
+    based authentication.
 
 -   **Success Criteria:** We can store a user given passcode in the web
     application
 
--   **Status**: Successful, demonstrated in Figure
-    [2](#fig:landing){reference-type="ref" reference="fig:landing"}
+-   **Status**: Successful
 
 -   **Developer(s)**: Akshay
 
@@ -179,8 +169,7 @@ thefts and send an email/SMS notification to the user.
 -   **Success Criteria:** We are able to set the mode to 'Locked' by
     giving any passcode.
 
--   **Status**: Successful, demonstrated in Figure
-    [2](#fig:landing){reference-type="ref" reference="fig:landing"}
+-   **Status**: Successful
 
 -   **Developer(s)**: Akshay
 
@@ -191,8 +180,7 @@ thefts and send an email/SMS notification to the user.
 -   **Success Criteria:** We are able to set the mode to 'Unlocked' by
     using the passcode that was given while locking it.
 
--   **Status**: Successful, demonstrated in Figure
-    [3](#fig:sensor){reference-type="ref" reference="fig:sensor"}
+-   **Status**: Successful
 
 -   **Developer(s)**: Akshay
 
@@ -204,12 +192,9 @@ thefts and send an email/SMS notification to the user.
 -   **Success Criteria:** We are able to make an API call to the cloud
     middleware and send the values obtained from the phone's sensors.
 
--   **Status**: Successful, demonstrated in Figure
-    [4](#fig:postreq){reference-type="ref" reference="fig:postreq"}
+-   **Status**: Successful
 
 -   **Developer(s)**: Gagan
-
-![POST Request to send email](postreqemail.jpg){#fig:postreq}
 
 ## Setup Cloud Middleware for sending notifications
 
@@ -222,12 +207,9 @@ thefts and send an email/SMS notification to the user.
     will serve as the entry point for the middleware, allowing us to
     connect to and communicate with other AWS services.
 
--   **Status**: Successful, demonstrated in Figure
-    [5](#fig:apigw){reference-type="ref" reference="fig:apigw"}
+-   **Status**: Successful
 
 -   **Developer(s)**: Gagan
-
-![API Gateway Setup](apigw.png){#fig:apigw}
 
 ### Provision and setup AWS Lambda
 
@@ -237,13 +219,9 @@ thefts and send an email/SMS notification to the user.
     for our cloud architecture and process incoming data from our
     bike-lock devices.
 
--   **Status**: Successful, demonstrated in Figure
-    [6](#fig:lambdaprov){reference-type="ref"
-    reference="fig:lambdaprov"}
+-   **Status**: Successful
 
 -   **Developer(s)**: Gagan
-
-![Lambda Function Setup](lambdaprovision.png){#fig:lambdaprov}
 
 ### Write business logic for the Lambda function
 
@@ -266,14 +244,10 @@ thefts and send an email/SMS notification to the user.
 -   **Success Criteria**: A working Lambda function that can send emails
     to the user.
 
--   **Status**: Successful, demonstrated in Figure
-    [7](#fig:eventlambda){reference-type="ref"
-    reference="fig:eventlambda"}
+-   **Status**: Successful
 
 -   **Developer(s)**: Gagan
 
-![Unit testing lambda using
-event](testlambdaevent.jpg){#fig:eventlambda}
 
 ### End-to-end testing for API Gateway to Lambda
 
@@ -283,25 +257,14 @@ event](testlambdaevent.jpg){#fig:eventlambda}
 -   **Success Criteria**: A working Lambda function that can
     successfully fire an email to the user.
 
--   **Status**: Successful, demonstrated in Figure
-    [8](#fig:lambdae2e){reference-type="ref" reference="fig:lambdae2e"}
+-   **Status**: Successful
 
 -   **Developer(s)**: Gagan
-
-![Email received by user](emailproof.png){#fig:lambdae2e}
 
 # In-progress/Pending Deliverables
 
 ## Build v2 interface for bike
 
-::: {#tab:first}
-  **Milestone**   **Priority**   
-  --------------- -------------- --
-  3.1.1           P0             
-  3.1.2           P1             
-
-  : Build v2 interface for bike
-:::
 
 ### Building a mechanism to register the bike
 
@@ -327,15 +290,6 @@ event](testlambdaevent.jpg){#fig:eventlambda}
 
 ## Build client side app interface
 
-::: {#tab:first}
-  **Milestone**   **Priority**   
-  --------------- -------------- --
-  3.2.1           P1             
-  3.2.2           P0             
-  3.2.3           P0             
-
-  : Build client side app interface
-:::
 
 ### Register a bike screen
 
@@ -374,19 +328,6 @@ event](testlambdaevent.jpg){#fig:eventlambda}
 -   **Developer(s)**: Gagan
 
 ## Update middleware for communication
-
-::: {#tab:first}
-  **Milestone**   **Priority**   
-  --------------- -------------- --
-  3.3.1           P1             
-  3.3.2           P0             
-  3.3.3           P0             
-  3.3.4           P0             
-  3.3.5           P2             
-  3.3.6           P0             
-
-  : Update middleware for communication
-:::
 
 ### Handle bike registration
 
@@ -466,16 +407,6 @@ event](testlambdaevent.jpg){#fig:eventlambda}
 
 ## PWA conversion
 
-::: {#tab:first}
-  **Milestone**   **Priority**   
-  --------------- -------------- --
-  3.4.1           P1             
-  3.4.2           P1             
-  3.4.3           P1             
-
-  : PWA conversion
-:::
-
 ### Addition of service workers
 
 -   **Task:** Add service workers to cache the entire service locally
@@ -483,9 +414,7 @@ event](testlambdaevent.jpg){#fig:eventlambda}
 -   **Success Criteria:** Satify the caching criteria required to make
     PWAs installable
 
--   **Status**: Successful, demonstrated in Figure
-    [9](#fig:service_worker){reference-type="ref"
-    reference="fig:service_worker"}
+-   **Status**: Successful
 
 -   **Developer(s)**: Akshay
 
@@ -514,14 +443,6 @@ event](testlambdaevent.jpg){#fig:eventlambda}
 
 ## Future sensor integration
 
-::: {#tab:first}
-  **Milestone**   **Priority**   
-  --------------- -------------- --
-  3.5.1           P1             
-  3.5.2           P2             
-
-  : Future sensor integration
-:::
 
 We contend these are tasks which are a long reach, we do not guarantee
 the completion of these tasks by the end of this course and must be
@@ -586,7 +507,6 @@ decision to de-scope the microphone integration due to a lack of time.
 
 -   **Developer(s)**: Akshay, Gagan, Grishma
 
-![Gantt Chart](gantt_chart_update.jpg){#fig:gantt}
 
 # Feedback and Responses
 
@@ -671,10 +591,6 @@ milestone oral update this will not be implemented as a part of our
 course.\
 **I'm interested to see how this turns out.**
 
-Worked out well, evidence shared in Figure
-[11](#fig:collab){reference-type="ref" reference="fig:collab"}\
-
-![Collaborative Working Session](collab.jpg){#fig:collab}
 
 **Clear articulation of the tasks.**
 
@@ -683,8 +599,7 @@ Thank You!\
 your driver-navigator and SWOT analysis setup what will be done if a
 single team member falls behind schedule or misses a milestone.**
 
-SWOT analysis, as demonstrated in Figure
-[12](#fig:swot){reference-type="ref" reference="fig:swot"}, is simply a
+SWOT analysis, as demonstrated, is simply a
 method of analysing the benefits and weaknesses of an approach. If a
 team member is missing then the remaining duo can do the SWOT analysis
 and share the details with the third member and the voting can be done
@@ -697,4 +612,3 @@ which happens async. Thankfully, none of this happened this quarter as
 all members of the team have the same set of courses, as a result we end
 up meeting in our classes, are meeting up for other coursework, etc.
 
-![SWOT Analysis](swot.drawio.png){#fig:swot}
