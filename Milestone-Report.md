@@ -439,8 +439,6 @@ thefts and send an email/SMS notification to the user.
 -   **Status**: Pending, will be started once previous action items are
     complete
 
-![Service Worker Registration](service_worker.png){#fig:service_worker}
-
 ## Future sensor integration
 
 
